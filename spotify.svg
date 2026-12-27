@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240" role="img" aria-label="Spotify Turntable Status">
+  <title>Spotify Status</title>
+  <defs>
+    <style>
+      .song {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        fill: #F5E6D3;
+      }
+      .artist {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 14px;
+        font-style: italic;
+        letter-spacing: 0.8px;
+        fill: #C9A961;
+      }
+      .time {
+        font-family: "Courier New", Courier, monospace;
+        font-size: 11px;
+        letter-spacing: 1px;
+        fill: #C9A961;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .vinyl-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spin 3.2s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .vinyl-spin { animation: none !important; }
+      }
+    </style>
+
+    <!-- Drop shadows -->
+    <filter id="plinthShadow" x="-10%" y="-10%" width="120%" height="128%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="textShadow" x="-5%" y="-20%" width="110%" height="150%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+
+    <!-- Walnut wood plinth gradient & 94deg vertical wood grain -->
+    <linearGradient id="woodBase" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#6B3F20"/>
+      <stop offset="55%" stop-color="#432312"/>
+      <stop offset="100%" stop-color="#2A170A"/>
+    </linearGradient>
+
+    <pattern id="woodGrain" width="11" height="240" patternUnits="userSpaceOnUse" patternTransform="rotate(4)">
+      <rect x="0" y="0" width="1" height="240" fill="#000000" opacity="0.11"/>
+      <rect x="1" y="0" width="2" height="240" fill="#FFDCA0" opacity="0.045"/>
+      <rect x="3" y="0" width="1" height="240" fill="#000000" opacity="0.15"/>
+    </pattern>
+
+    <clipPath id="plinthClip">
+      <rect x="8" y="6" width="444" height="224" rx="14"/>
+    </clipPath>
+
+    <!-- Platter, vinyl, brass & metallic gradients -->
+    <radialGradient id="platterMat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A0F08"/>
+      <stop offset="100%" stop-color="#0A0604"/>
+    </radialGradient>
+
+    <radialGradient id="vinylGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D0D0D"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <radialGradient id="brassPivot" cx="32%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#F5E6B3"/>
+      <stop offset="45%" stop-color="#C9A961"/>
+      <stop offset="100%" stop-color="#7A5D22"/>
+    </radialGradient>
+
+    <radialGradient id="brassCap" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFBE8"/>
+      <stop offset="65%" stop-color="#B8933A"/>
+      <stop offset="100%" stop-color="#3D2D0F"/>
+    </radialGradient>
+
+    <radialGradient id="spindleGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF2C6"/>
+      <stop offset="55%" stop-color="#C9A961"/>
+      <stop offset="100%" stop-color="#6B5A30"/>
+    </radialGradient>
+
+    <linearGradient id="armMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E5E5E"/>
+      <stop offset="30%" stop-color="#DEDEDE"/>
+      <stop offset="50%" stop-color="#F4F4F4"/>
+      <stop offset="80%" stop-color="#B0B0B0"/>
+      <stop offset="100%" stop-color="#4F4F4F"/>
+    </linearGradient>
+
+    <linearGradient id="progressGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B7335"/>
+      <stop offset="50%" stop-color="#C9A961"/>
+      <stop offset="100%" stop-color="#F4E4B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wooden Plinth -->
+  <g filter="url(#plinthShadow)">
+    <rect x="8" y="6" width="444" height="224" rx="14" fill="url(#woodBase)"/>
+  </g>
+  <rect x="8" y="6" width="444" height="224" rx="14" fill="url(#woodGrain)" clip-path="url(#plinthClip)"/>
+  <rect x="9" y="7" width="442" height="222" rx="13" fill="none" stroke="#C9A961" stroke-opacity="0.38" stroke-width="2"/>
+
+  <!-- Platter Mat (cx=122, cy=118, r=90) -->
+  <g filter="url(#softShadow)">
+    <circle cx="122" cy="118" r="90" fill="url(#platterMat)"/>
+  </g>
+  <circle cx="122" cy="118" r="89" fill="none" stroke="#C9A961" stroke-width="2"/>
+  <circle cx="122" cy="118" r="84" fill="none" stroke="#C9A961" stroke-opacity="0.32" stroke-width="5"/>
+
+  <!-- Spinning Vinyl Disc + Center Blue Label (r=78) -->
+  <g class="vinyl-spin">
+    <circle cx="122" cy="118" r="78" fill="url(#vinylGrad)" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+    <!-- Concentric vinyl grooves -->
+    <circle cx="122" cy="118" r="72" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    <circle cx="122" cy="118" r="66" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    <circle cx="122" cy="118" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    <circle cx="122" cy="118" r="54" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    <circle cx="122" cy="118" r="48" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    <circle cx="122" cy="118" r="42" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    <!-- Specular sheen arcs so vinyl spin is unmistakably visible -->
+    <path d="M 68 64 A 76 76 0 0 1 142 44" fill="none" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 176 172 A 76 76 0 0 1 102 192" fill="none" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Center Label (r=34) with Brass Trim + Blue Music Note -->
+    <circle cx="122" cy="118" r="37" fill="none" stroke="#C9A961" stroke-opacity="0.28" stroke-width="3"/>
+    <circle cx="122" cy="118" r="34" fill="#0095FF" stroke="#C9A961" stroke-width="2"/>
+    <!-- Bold Music Note -->
+    <path d="M119 131V103L137 99V124" fill="none" stroke="#080808" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="114.5" cy="131.5" rx="6.2" ry="4.8" transform="rotate(-18 114.5 131.5)" fill="#080808"/>
+    <ellipse cx="132.5" cy="125" rx="6.2" ry="4.8" transform="rotate(-18 132.5 125)" fill="#080808"/>
+  </g>
+
+  <!-- Stationary Brass Spindle -->
+  <circle cx="122" cy="118" r="3.8" fill="url(#spindleGrad)" stroke="#000000" stroke-opacity="0.45" stroke-width="0.6"/>
+
+  <!-- Tonearm Assembly (resting on spinning record at 20deg) -->
+  <g transform="translate(201, 39)" filter="url(#softShadow)">
+    <g transform="rotate(18)">
+      <!-- Counterweight -->
+      <rect x="-8.5" y="-12" width="17" height="13" rx="3.5" fill="url(#brassPivot)" stroke="#4D3F1E" stroke-width="0.8"/>
+      <!-- Tonearm tube -->
+      <rect x="-1.6" y="0" width="3.2" height="84" rx="1.6" fill="url(#armMetal)"/>
+      <!-- Headshell + Cartridge -->
+      <g transform="translate(0, 82) rotate(-20)">
+        <rect x="-7" y="-2" width="16" height="10" rx="2" fill="#181818" stroke="#444444" stroke-width="0.6"/>
+        <polygon points="-2,8 3,8 0.5,14" fill="#D9D9D9"/>
+      </g>
+    </g>
+    <!-- Brass Pivot Knob -->
+    <circle cx="0" cy="0" r="13" fill="url(#brassPivot)" stroke="#5A4216" stroke-width="1"/>
+    <circle cx="0" cy="0" r="5" fill="url(#brassCap)"/>
+  </g>
+
+  <!-- Right Track Text -->
+  <g filter="url(#textShadow)">
+    <text x="230" y="68" class="song">Fetching data...</text>
+    <text x="230" y="94" class="artist">Someone</text>
+  </g>
+
+  <!-- Progress Bar & Timestamps -->
+  <rect x="230" y="184" width="200" height="3.5" rx="1.75" fill="#000000" fill-opacity="0.55"/>
+  <rect x="230" y="184" width="200" height="3.5" rx="1.75" fill="url(#progressGold)"/>
+  <text x="230" y="202" class="time">0:01</text>
+  <text x="430" y="202" text-anchor="end" class="time">0:00</text>
+</svg>
